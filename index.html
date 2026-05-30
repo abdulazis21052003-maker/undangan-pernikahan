@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan Kita</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="font-sans-wedding bg-[#fbf8f3] text-[#4a4a4a] overflow-hidden">
+
+    <audio id="backsound" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <section id="cover" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-cover bg-center text-center px-4 transition-all duration-1000 cover-bg">
+        <p class="text-white uppercase tracking-[0.3em] text-sm mb-4">The Wedding of</p>
+        <h1 class="font-serif-wedding text-4xl md:text-6xl text-[#dfb76c] font-bold my-2">Romeo & Juliet</h1>
+        
+        <div class="mt-12 bg-white/10 backdrop-blur-md p-6 rounded-lg border border-white/20 text-white max-w-sm w-full">
+            <p class="text-xs uppercase tracking-widest text-gray-300 mb-2">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+            <h2 id="ganti-nama-tamu" class="text-xl font-semibold text-[#dfb76c] tracking-wide">Nama Tamu Undangan</h2>
+        </div>
+
+        <button onclick="bukaUndangan()" class="mt-8 px-6 py-3 bg-[#dfb76c] hover:bg-[#cfa55b] text-gray-900 font-medium rounded-full shadow-lg transition-transform hover:scale-105 cursor-pointer">
+            <i class="fa-solid fa-envelope-open mr-2"></i> Buka Undangan
+        </button>
+    </section>
+
+    <button id="music-control" onclick="toggleMusic()" class="hidden fixed bottom-6 right-6 z-40 w-12 h-12 bg-[#dfb76c] text-gray-950 rounded-full flex items-center justify-center shadow-2xl cursor-pointer animate-bounce">
+        <i id="music-icon" class="fa-solid fa-disc animate-spin text-xl"></i>
+    </button>
+
+    <main id="main-content" class="w-full max-w-md mx-auto bg-white shadow-2xl border-x border-amber-100 min-h-screen pb-12">
+        
+        <section class="py-16 px-6 text-center bg-[#fdfbf7]">
+            <span class="text-[#dfb76c] text-2xl">❖</span>
+            <h2 class="font-serif-wedding text-2xl text-[#cfa55b] tracking-widest mt-2 mb-8">Mempelai</h2>
+            
+            <div class="mb-10">
+                <h3 class="font-serif-wedding text-2xl font-bold text-gray-800">Romeo Montague, S.Kom</h3>
+                <p class="text-xs text-gray-500 mt-1">Putra dari Bapak Fulan & Ibu Fulana</p>
+            </div>
+
+            <div class="font-serif-wedding text-3xl text-[#dfb76c] my-6">&</div>
+
+            <div>
+                <h3 class="font-serif-wedding text-2xl font-bold text-gray-800">Juliet Capulet, S.T</h3>
+                <p class="text-xs text-gray-500 mt-1">Putri dari Bapak Ali & Ibu Aliah</p>
+            </div>
+        </section>
+
+        <section class="py-12 px-6 bg-gradient-to-b from-[#fdfbf7] to-[#fbf8f3] text-center">
+            <h3 class="font-serif-wedding text-lg tracking-wider text-gray-700 mb-6">Menuju Hari Bahagia</h3>
+            <div class="grid grid-cols-4 gap-2 max-w-xs mx-auto">
+                <div class="bg-white border border-amber-100 p-3 rounded shadow-sm">
+                    <span id="days" class="block text-2xl font-bold text-[#cfa55b]">00</span>
+                    <span class="text-[10px] uppercase text-gray-400">Hari</span>
+                </div>
+                <div class="bg-white border border-amber-100 p-3 rounded shadow-sm">
+                    <span id="hours" class="block text-2xl font-bold text-[#cfa55b]">00</span>
+                    <span class="text-[10px] uppercase text-gray-400">Jam</span>
+                </div>
+                <div class="bg-white border border-amber-100 p-3 rounded shadow-sm">
+                    <span id="minutes" class="block text-2xl font-bold text-[#cfa55b]">00</span>
+                    <span class="text-[10px] uppercase text-gray-400">Menit</span>
+                </div>
+                <div class="bg-white border border-amber-100 p-3 rounded shadow-sm">
+                    <span id="seconds" class="block text-2xl font-bold text-[#cfa55b]">00</span>
+                    <span class="text-[10px] uppercase text-gray-400">Detik</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 px-6 text-center">
+            <div class="border-2 border-dashed border-[#dfb76c]/40 rounded-2xl p-6 bg-amber-50/20">
+                <i class="fa-solid fa-ring text-3xl text-[#dfb76c] mb-4"></i>
+                <h2 class="font-serif-wedding text-xl font-bold text-gray-800 tracking-wide uppercase">Akad Nikah & Resepsi</h2>
+                
+                <hr class="w-1/4 mx-auto border-[#dfb76c] my-4">
+                
+                <p class="font-semibold text-gray-700"><i class="fa-regular fa-calendar mr-2 text-[#cfa55b]"></i>Sabtu, 10 Oktober 2026</p>
+                <p class="text-sm text-gray-600 mt-1"><i class="fa-regular fa-clock mr-2 text-[#cfa55b]"></i>09.00 WIB - Selesai</p>
+                
+                <p class="mt-6 font-semibold text-gray-800"><i class="fa-solid fa-location-dot mr-2 text-red-500"></i>Gedung Serbaguna Bahagia</p>
+                <p class="text-xs text-gray-500 mt-1 px-4">Jl. Anggrek No. 123, Jakarta Barat</p>
+                
+                <a href="http://maps.google.com" target="_blank" class="inline-block mt-6 px-5 py-2 bg-gray-900 hover:bg-gray-800 text-[#dfb76c] text-xs font-medium rounded-full transition-colors">
+                    <i class="fa-solid fa-map-location-dot mr-2"></i> Lihat Petunjuk Lokasi
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

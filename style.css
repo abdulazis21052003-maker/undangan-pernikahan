@@ -1,0 +1,14 @@
+/* Setup Font Custom utilities */
+.font-serif-wedding {
+    font-family: 'Cinzel', serif;
+}
+
+.font-sans-wedding {
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Background untuk Cover Pembuka */
+.cover-bg {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                      url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=1200');
+}
